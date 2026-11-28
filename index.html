@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#160d25">
 <title>ATLAS COFFEE — Paris</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#10091d;--panel:#1b1030;--panel2:#0e0a19;--violet:#a64cff;--pink:#f044a7;--orange:#ff9b45;--text:#fff8ff;--muted:#c5b5d8;--line:#60319a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 5%,#48206a 0,transparent 35%),radial-gradient(ellipse at 90% 35%,#57203f 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -107,7 +108,7 @@ const DEFAULTS={
   {id:"p5",name:"Cheesecake",cat:"Gourmandises",price:5.5,desc:"Une part crémeuse pour accompagner ton café.",img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80"},
   {id:"p6",name:"Chocolat chaud",cat:"Cafés",price:4,desc:"Une pause réconfortante, riche et veloutée.",img:"https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=900&q=80"}
  ],
- order:{mode:"whatsapp",whatsapp:"",sms:"",email:"",note:"Après l'envoi, nous te confirmons la commande par message."},
+ order:{mode:"telegram",tgToken:"",tgChat:"",whatsapp:"",sms:"",email:"",note:"Après l'envoi, nous te recontactons pour confirmer la commande."},
  contact:{title:"Une question ?",text:"Écris-nous ou appelle-nous, on te répond rapidement.",email:"",phone:"",instagram:"",tiktok:""},
  footer:"© 2026 ATLAS COFFEE • PARIS — L'abus de caféine peut perturber le sommeil.",
  colors:{bg:"#10091d",violet:"#a64cff",pink:"#f044a7",orange:"#ff9b45"},
@@ -180,6 +181,7 @@ function sendOrder(e){
   if(phone.replace(/\D/g,"").length<10)return err.textContent="Indique un numéro de téléphone valide.";
   if(addr.length<6)return err.textContent="Indique ton adresse complète.";
   const o=D.order,mode=o.mode;
+  if(mode==="telegram")return sendTelegram(e,{name,phone,addr,note,items});
   const dest=mode==="whatsapp"?intlPhone(o.whatsapp):mode==="sms"?o.sms.replace(/[^\d+]/g,""):(o.email||"").trim();
   if(!dest)return err.textContent="Les commandes en ligne ne sont pas encore activées. Contacte-nous directement.";
   err.textContent="";
@@ -190,6 +192,35 @@ function sendOrder(e){
   cart={};saveCart();e.target.reset();
   const ok=$("#orderOk");ok.hidden=false;
   ok.innerHTML=`✅ <b>Merci ${esc(name)} !</b><br>Ta commande (${money(total)}) est prête : <b>appuie sur « Envoyer »</b> dans ${mode==="whatsapp"?"WhatsApp":mode==="sms"?"tes messages":"ton e-mail"} pour nous la transmettre.<br>💵 Prévois ${money(total)} en espèces.`;
+}
+
+/* ---------- commandes Telegram ---------- */
+const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;   // site ouvert dans Telegram (mini app)
+const tgUser=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user||null;
+if(TG){try{TG.ready();TG.expand()}catch(e){}}
+if(tgUser){const n=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ");if(n&&!$("#cName").value)$("#cName").value=n}
+function orderText({name,phone,addr,note,items}){
+  const total=items.reduce((s,x)=>s+x.p.price*x.q,0),d=new Date();
+  return [`🛍️ NOUVELLE COMMANDE — ${D.brand.name1} ${D.brand.name2}`,`🕒 ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`,"",...items.map(x=>`• ${x.q} × ${x.p.name} — ${money(x.p.price*x.q)}`),"",`💰 TOTAL : ${money(total)}`,"💵 Paiement : ESPÈCES UNIQUEMENT","",`👤 Nom : ${name}`,`📞 Téléphone : ${phone}`,`📍 Adresse : ${addr}`,note?`📝 Remarque : ${note}`:null,tgUser&&tgUser.username?`💬 Telegram : @${tgUser.username}`:null,"",`🗺️ Itinéraire : https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`].filter(l=>l!==null).join("\n");
+}
+async function tgSend(token,chat,text){
+  const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:"POST",body:new URLSearchParams({chat_id:chat,text,disable_web_page_preview:"true"})});
+  const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.description||"erreur "+r.status);return j;
+}
+async function sendTelegram(e,o){
+  const err=$("#cErr"),btn=e.target.querySelector(".btn"),cfg=D.order;
+  if(!cfg.tgToken||!cfg.tgChat)return err.textContent="Les commandes en ligne ne sont pas encore activées. Contacte-nous directement.";
+  err.textContent="";btn.disabled=true;btn.textContent="ENVOI EN COURS…";
+  const total=o.items.reduce((s,x)=>s+x.p.price*x.q,0);
+  try{
+    await tgSend(cfg.tgToken.trim(),String(cfg.tgChat).trim(),orderText(o));
+    cart={};saveCart();e.target.reset();
+    const ok=$("#orderOk");ok.hidden=false;
+    ok.innerHTML=`✅ <b>Commande envoyée, merci ${esc(o.name)} !</b><br>Nous te recontactons au ${esc(o.phone)} pour confirmer.<br>💵 Prévois <b>${money(total)}</b> en espèces.`;
+    ok.scrollIntoView({behavior:"smooth",block:"center"});
+    if(TG&&TG.HapticFeedback)try{TG.HapticFeedback.notificationOccurred("success")}catch(x){}
+  }catch(x){err.textContent="L'envoi a échoué. Réessaie dans un instant ou contacte-nous directement."}
+  finally{btn.disabled=false;btn.textContent="ENVOYER MA COMMANDE"}
 }
 
 /* ---------- avis ---------- */
@@ -247,7 +278,7 @@ const FIELDS={
  "Général":[["brand.name1","Nom de la boutique (partie 1)"],["brand.name2","Nom (partie 2, en couleur)"],["brand.title","Titre de l'onglet du navigateur"],["footer","Bas de page","textarea"]],
  "Accueil":[["hero.eyebrow","Petit badge"],["hero.title1","Grand titre — ligne 1"],["hero.title2","Grand titre — ligne 2 (en couleur)"],["hero.text","Texte de bienvenue","textarea"],["hero.image","Image de fond","image"],["hero.btn1","Texte du bouton 1"],["hero.btn2","Texte du bouton 2"],["info.hours","Horaires"],["info.address","Adresse"],["info.payment","Paiement (affiché)"]],
  "Produits":[["shop.tag","Petit titre de la carte"],["shop.title","Titre de la carte"],["shop.subtitle","Sous-titre"]],
- "Commandes":[["order.mode","Recevoir les commandes par","select",{whatsapp:"WhatsApp",sms:"SMS",email:"E-mail"}],["order.whatsapp","Ton numéro WhatsApp","tel","Ex : 06 12 34 56 78. Le client envoie sa commande sur ce numéro."],["order.sms","Ton numéro pour les SMS","tel"],["order.email","Ton e-mail pour les commandes","email"],["order.note","Petit message sous le bouton de commande","textarea"]],
+ "Commandes":[["order.mode","Recevoir les commandes par","select",{telegram:"Telegram (automatique)",whatsapp:"WhatsApp",sms:"SMS",email:"E-mail"}],["order.note","Petit message sous le bouton de commande","textarea"]],
  "Contact":[["contact.title","Titre"],["contact.text","Texte","textarea"],["contact.phone","Téléphone","tel"],["contact.email","E-mail","email"],["contact.instagram","Instagram (pseudo ou lien)"],["contact.tiktok","TikTok (pseudo ou lien)"]],
  "Musique":[],
  "Couleurs":[["colors.bg","Fond","color"],["colors.violet","Violet (boutons)","color"],["colors.pink","Rose (boutons)","color"],["colors.orange","Orange (accents, prix)","color"]],
@@ -260,6 +291,7 @@ function showTab(t){
   const body=$("#admBody");body.innerHTML="";
   FIELDS[t].forEach(f=>body.appendChild(field(...f)));
   if(t==="Produits")productsEditor(body);
+  if(t==="Commandes")ordersEditor(body);
   if(t==="Musique")musicEditor(body);
   if(t==="Réglages")settingsEditor(body);
 }
@@ -307,6 +339,28 @@ function productsEditor(body){
   const add=el(`<button class="btn" style="width:100%">+ AJOUTER UN PRODUIT</button>`);
   add.onclick=()=>{D.products.push({id:"p"+Date.now(),name:"Nouveau produit",cat:"Cafés",price:0,desc:"",img:""});changed();showTab("Produits");setTimeout(()=>window.scrollTo(0,1e6),50);$("#admin").scrollTop=1e6};
   body.append(add);
+}
+function ordersEditor(body){
+  const o=D.order;
+  const tg=el(`<div class="adm-card"><h4>✈️ Telegram</h4><small>Chaque commande t'arrive automatiquement sur Telegram (articles, total, nom, téléphone, adresse, lien itinéraire).<br><br><b>Réglage (une seule fois) :</b><br>1. Dans Telegram, ouvre <b>@BotFather</b> → <b>/newbot</b> → crée un bot réservé aux commandes (ex : AtlasCommandesBot).<br>2. Copie la <b>clé (token)</b> qu'il te donne et colle-la ci-dessous.<br>3. Ouvre ton nouveau bot et appuie sur <b>Démarrer</b> (/start).<br>4. Reviens ici et appuie sur <b>« Trouver mon ID »</b>, puis <b>« Commande test »</b>.<br>5. Appuie sur <b>Publier</b>.<br><br>⚠️ Utilise un bot dédié aux commandes, pas ton bot principal : sa clé est lisible dans le code du site. Si un jour tu reçois des messages bizarres, change la clé dans @BotFather (/revoke) et colle la nouvelle ici.</small></div>`);
+  tg.append(field("order.tgToken","Clé du bot (token)","text","Ex : 7123456789:AAH…"),field("order.tgChat","Ton ID Telegram (où arrivent les commandes)","text","Rempli automatiquement avec « Trouver mon ID ». Pour un groupe, ajoute le bot au groupe puis appuie sur le bouton."));
+  const row=el(`<div class="adm-row"></div>`),find=el(`<button class="mini">🔍 Trouver mon ID</button>`),test=el(`<button class="mini">📨 Commande test</button>`);
+  find.onclick=async()=>{
+    if(!o.tgToken)return alert("Colle d'abord la clé du bot.");
+    try{const r=await fetch(`https://api.telegram.org/bot${o.tgToken.trim()}/getUpdates`);const j=await r.json();if(!j.ok)throw new Error(j.description);
+      const m=j.result.map(u=>u.message||u.my_chat_member||u.channel_post).filter(Boolean).pop();
+      if(!m)return alert("Aucun message trouvé. Ouvre ton bot dans Telegram, appuie sur Démarrer, puis réessaie.");
+      o.tgChat=String(m.chat.id);changed();showTab("Commandes");alert("ID trouvé : "+o.tgChat+" ("+(m.chat.title||m.chat.first_name||"")+")");
+    }catch(x){alert("Impossible : "+x.message+"\nVérifie la clé du bot.")}
+  };
+  test.onclick=async()=>{
+    if(!o.tgToken||!o.tgChat)return alert("Remplis la clé et l'ID d'abord.");
+    try{await tgSend(o.tgToken.trim(),o.tgChat.trim(),"✅ Test réussi ! Les commandes du site "+D.brand.name1+" "+D.brand.name2+" arriveront ici.");alert("Message envoyé ! Regarde ton Telegram.")}catch(x){alert("Échec : "+x.message)}
+  };
+  row.append(find,test);tg.append(row);body.append(tg);
+  const other=el(`<div class="adm-card"><h4>Autres moyens (si tu choisis WhatsApp, SMS ou e-mail)</h4></div>`);
+  other.append(field("order.whatsapp","Numéro WhatsApp","tel"),field("order.sms","Numéro pour les SMS","tel"),field("order.email","E-mail","email"));
+  body.append(other);
 }
 function musicEditor(body){
   const m=D.music;
