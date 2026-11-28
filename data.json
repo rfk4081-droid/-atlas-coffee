@@ -5,7 +5,7 @@
     "title": "ATLAS COFFEE — Paris"
   },
   "hero": {
-    "eyebrow": "☕ PARIS • COFFEE CULTURE",
+    "eyebrow": "",
     "title1": "",
     "title2": "",
     "text": "Bienvenue chez Atlas Coffee. Un lieu chaleureux, des cafés soigneusement choisis et une ambiance urbaine aux couleurs de Paris.",
@@ -30,47 +30,15 @@
       "cat": "Résine ",
       "price": 80,
       "desc": "Produit d’exception qualité supérieure ",
-      "img": ""
+      "img": "assets/1795846765331-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
     },
     {
       "id": "p2",
-      "name": "",
-      "cat": "Cafés",
-      "price": 4.5,
-      "desc": "Un espresso équilibré, coiffé d'une mousse de lait.",
-      "img": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      "id": "p3",
-      "name": "Latte vanille",
-      "cat": "Cafés",
-      "price": 5,
-      "desc": "Un café doux et onctueux avec une touche vanillée.",
-      "img": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      "id": "p4",
-      "name": "Cookie maison",
-      "cat": "Gourmandises",
-      "price": 3.5,
-      "desc": "Un cookie généreux, croustillant dehors et fondant dedans.",
-      "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      "id": "p5",
-      "name": "Cheesecake",
-      "cat": "Gourmandises",
-      "price": 5.5,
-      "desc": "Une part crémeuse pour accompagner ton café.",
-      "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      "id": "p6",
-      "name": "Chocolat chaud",
-      "cat": "Cafés",
-      "price": 4,
-      "desc": "Une pause réconfortante, riche et veloutée.",
-      "img": "https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=900&q=80"
+      "name": "Calis mousse ",
+      "cat": "Résine",
+      "price": 50,
+      "desc": "Un choix classique de qualités ",
+      "img": "assets/1795846858828-381da540-404a-4522-b978-80b2a1e5aedc.jpeg"
     }
   ],
   "order": {
@@ -101,7 +69,7 @@
     "enabled": false,
     "src": "",
     "title": "",
-    "volume": 0.4,
+    "volume": 0.5,
     "autoplay": true
   },
   "loyalty": {
