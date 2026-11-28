@@ -30,11 +30,11 @@
       "cat": "Résine ",
       "price": 80,
       "desc": "Produit d’exception qualité supérieure ",
-      "img": "assets/1795843611507-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
+      "img": "assets/1795845762591-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
     },
     {
       "id": "p2",
-      "name": "Cappuccino",
+      "name": "",
       "cat": "Cafés",
       "price": 4.5,
       "desc": "Un espresso équilibré, coiffé d'une mousse de lait.",
