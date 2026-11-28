@@ -30,7 +30,7 @@
       "cat": "Résine ",
       "price": 80,
       "desc": "Produit d’exception qualité supérieure ",
-      "img": "assets/1795845762591-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
+      "img": ""
     },
     {
       "id": "p2",
@@ -92,7 +92,7 @@
   },
   "footer": "© 2026 ATLAS COFFEE • PARIS — L'abus du thc est dangereux ⚠️ pour la santé à consommer avec modération ",
   "colors": {
-    "bg": "#10091d",
+    "bg": "#0042a9",
     "violet": "#01c7fc",
     "pink": "#f9d3e0",
     "orange": "#0056d6"
