@@ -23,6 +23,7 @@ main{max-width:1180px;margin:auto;padding:26px 5% 70px}.hero{min-height:430px;bo
 .checkout{margin-top:18px;display:grid;gap:10px}.checkout label{font-size:13px;font-weight:800;color:#e8dafa;display:grid;gap:6px}.cash{display:flex;gap:10px;align-items:center;background:#1f3a24;border:1px solid #3e8a4c;color:#c9f5d1;border-radius:15px;padding:13px 14px;font-weight:800}.err{color:#ff8cbb;font-size:13px;min-height:1em;margin:0}.ok{background:#1f3a24;border:1px solid #3e8a4c;border-radius:15px;padding:14px;color:#c9f5d1}
 .promo{display:block;text-decoration:none;color:white;text-align:center;font-weight:900;padding:16px 18px;border-radius:20px;margin:-14px 0 10px;background:linear-gradient(100deg,var(--orange),var(--pink));box-shadow:0 10px 30px #f044a744;line-height:1.4}.promo small{display:block;font-weight:700;opacity:.9}
 .loy{margin-top:14px;padding:14px;border-radius:16px;background:#2a1640;border:1px dashed var(--orange);color:#ffe2c4}.loy.on{background:#2b2010;border-style:solid}.bar{height:10px;border-radius:10px;background:#ffffff1a;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--pink));border-radius:10px}.gifts{display:flex;flex-wrap:wrap;gap:8px}.gifts button{border:1px solid var(--orange);background:#3a2610;color:white;border-radius:20px;padding:9px 12px;font-weight:800;cursor:pointer}.gifts small{color:#ffc17d}
+#playerWrap iframe{width:100%;border:0;border-radius:14px;display:block;background:#0e0a19}
 .contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-links .btn.secondary{margin:0}
 footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a997bd;font-size:13px}
 #musicBtn{position:fixed;left:16px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid #b34aff;background:#1b1030ee;color:white;font-size:22px;cursor:pointer;box-shadow:0 8px 25px #a12aff55}#musicBtn.playing{background:linear-gradient(100deg,var(--violet),var(--pink));animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #f044a733}}
@@ -79,6 +80,7 @@ footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a99
   </div>
   <div class="box" id="avis"><span class="tag">VOTRE EXPÉRIENCE</span><h2>⭐ Avis clients</h2><div id="reviews"><div class="review"><b>Bienvenue !</b><br>Les premiers avis apparaîtront ici.</div></div><form class="form" onsubmit="addReview(event)"><input id="reviewName" placeholder="Ton prénom" required><select id="rating"><option value="5">★★★★★ — 5 étoiles</option><option value="4">★★★★☆ — 4 étoiles</option><option value="3">★★★☆☆ — 3 étoiles</option></select><textarea id="reviewText" placeholder="Ton avis…" required></textarea><button class="btn">PUBLIER MON AVIS</button></form></div>
 </section>
+<section class="box" id="playlist" style="margin-top:18px" hidden><span class="tag">EN CE MOMENT CHEZ NOUS</span><h2 data-k="playlist.title"></h2><div id="playerWrap"></div></section>
 <section class="box" id="contact" style="margin-top:18px"><span class="tag">RESTONS EN CONTACT</span><h2 data-k="contact.title"></h2><p style="color:var(--muted);white-space:pre-line" data-k="contact.text"></p><div class="contact-links" id="contactLinks"></div></section>
 </main>
 <footer data-k="footer"></footer>
@@ -118,6 +120,7 @@ const DEFAULTS={
  colors:{bg:"#10091d",violet:"#a64cff",pink:"#f044a7",orange:"#ff9b45"},
  music:{enabled:false,src:"",title:"",volume:0.4,autoplay:true},
  loyalty:{enabled:true,min:70,gift:20},
+ playlist:{enabled:true,title:"🎧 L'ambiance Atlas",url:"https://www.deezer.com/fr/artist/1191615"},
  admin:{hash:""}
 };
 
@@ -155,7 +158,22 @@ function renderAll(){
   $("#filters").innerHTML=cats.map(k=>`<button class="${k===filter?"selected":""}" data-cat="${esc(k)}">${esc(k.toUpperCase())}</button>`).join("");
   const pr=$("#promo");pr.hidden=!loyaltyOn();
   if(loyaltyOn())pr.innerHTML=`🎁 FIDÉLITÉ : dès ${money(D.loyalty.min)} de commande, ${money(D.loyalty.gift)} de produits OFFERTS !<small>Choisis tes cadeaux directement dans ton panier.</small>`;
-  renderProducts();saveCart();setupMusic();
+  renderPlayer();renderProducts();saveCart();setupMusic();
+}
+/* lecteur officiel Spotify / YouTube / Deezer (lien collé dans l'admin) */
+function embedOf(u){
+  u=String(u||"").trim();let m;
+  if(m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/))return{src:`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,h:m[1]==="track"?152:380};
+  if(m=u.match(/[?&]list=([\w-]+)/))return{src:`https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}`,ratio:true};
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}`,ratio:true};
+  if(m=u.match(/deezer\.com\/(?:[a-z]{2}\/)?(artist|playlist|album|track)\/(\d+)/))return{src:`https://widget.deezer.com/widget/dark/${m[1]}/${m[2]}${m[1]==="artist"?"/top_tracks":""}`,h:m[1]==="track"?150:380};
+  return null;
+}
+let lastEmbed="";
+function renderPlayer(){
+  const P=D.playlist,e=P&&P.enabled?embedOf(P.url):null;$("#playlist").hidden=!e;
+  const key=e?e.src:"";if(key===lastEmbed)return;lastEmbed=key;
+  $("#playerWrap").innerHTML=e?`<iframe src="${esc(e.src)}" ${e.ratio?'style="aspect-ratio:16/9;height:auto"':`height="${e.h}"`} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Lecteur musique"></iframe>`:"";
 }
 function socialUrl(v,base){v=v.trim();return /^https?:\/\//.test(v)?v:base+v.replace(/^@/,"")}
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.cat;renderAll()}});
@@ -399,6 +417,12 @@ function ordersEditor(body){
   body.append(other);
 }
 function musicEditor(body){
+  const pl=el(`<div class="adm-card"><h4>🎧 Lecteur playlist (Spotify, YouTube, Deezer)</h4><small>Affiche un lecteur officiel sur le site : le visiteur appuie sur lecture. Colle le lien d'un artiste, d'une playlist, d'un album ou d'un son (bouton « Partager » → « Copier le lien » dans l'app).</small><br><br></div>`);
+  const pc=el(`<label class="adm-check"><input type="checkbox"> Afficher le lecteur</label>`),pi=pc.querySelector("input");pi.checked=!!D.playlist.enabled;pi.onchange=()=>{D.playlist.enabled=pi.checked;changed()};
+  const okMsg=el(`<small></small>`),upd=()=>{okMsg.textContent=embedOf(D.playlist.url)?"✅ Lien reconnu":"⚠️ Lien non reconnu (Spotify, YouTube ou Deezer uniquement)";changed()};
+  pl.append(pc,field("playlist.title","Titre de la section"),field("playlist.url","Lien Spotify / YouTube / Deezer","text",null,D,upd),okMsg);
+  okMsg.textContent=embedOf(D.playlist.url)?"✅ Lien reconnu":"⚠️ Lien non reconnu";
+  body.append(pl,el(`<h3 style="margin:22px 0 10px">🎵 Musique de fond (MP3)</h3>`));
   const m=D.music;
   const chk=(k,l)=>{const x=el(`<label class="adm-check"><input type="checkbox"> ${esc(l)}</label>`);const i=x.querySelector("input");i.checked=!!m[k];i.onchange=()=>{m[k]=i.checked;changed()};return x};
   body.append(chk("enabled","Activer la musique de fond"));
