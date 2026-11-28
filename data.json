@@ -1,0 +1,120 @@
+{
+  "brand": {
+    "name1": "ATLAS",
+    "name2": "COFFEE",
+    "title": "ATLAS COFFEE — Paris"
+  },
+  "hero": {
+    "eyebrow": "☕ PARIS • COFFEE CULTURE",
+    "title1": "LE GOÛT DU",
+    "title2": "VOYAGE.",
+    "text": "Bienvenue chez Atlas Coffee. Un lieu chaleureux, des cafés soigneusement choisis et une ambiance urbaine aux couleurs de Paris.",
+    "image": "assets/1795843784338-c3b52079-8ef7-4b00-8d4b-e8209481e8a5.png",
+    "btn1": "DÉCOUVRIR LA CARTE →",
+    "btn2": "NOUS CONTACTER"
+  },
+  "info": {
+    "hours": "24h/24h",
+    "address": "Paris, France",
+    "payment": "Espèces uniquement"
+  },
+  "shop": {
+    "tag": "LA SÉLECTION ATLAS",
+    "title": "La carte",
+    "subtitle": "Des classiques, des découvertes, du plaisir."
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name": "3x filtres 120u",
+      "cat": "Résine ",
+      "price": 80,
+      "desc": "Produit d’exception qualité supérieure ",
+      "img": "assets/1795843611507-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
+    },
+    {
+      "id": "p2",
+      "name": "Cappuccino",
+      "cat": "Cafés",
+      "price": 4.5,
+      "desc": "Un espresso équilibré, coiffé d'une mousse de lait.",
+      "img": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "p3",
+      "name": "Latte vanille",
+      "cat": "Cafés",
+      "price": 5,
+      "desc": "Un café doux et onctueux avec une touche vanillée.",
+      "img": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "p4",
+      "name": "Cookie maison",
+      "cat": "Gourmandises",
+      "price": 3.5,
+      "desc": "Un cookie généreux, croustillant dehors et fondant dedans.",
+      "img": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "p5",
+      "name": "Cheesecake",
+      "cat": "Gourmandises",
+      "price": 5.5,
+      "desc": "Une part crémeuse pour accompagner ton café.",
+      "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "p6",
+      "name": "Chocolat chaud",
+      "cat": "Cafés",
+      "price": 4,
+      "desc": "Une pause réconfortante, riche et veloutée.",
+      "img": "https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "order": {
+    "mode": "telegram",
+    "tgToken": "9088377444:AAFMvoJkxlQeoAhdOW0Mah_v22fzg5AxH40",
+    "tgChat": "8807302207",
+    "whatsapp": "",
+    "sms": "",
+    "email": "",
+    "note": "Après l'envoi, nous te recontactons pour confirmer la commande."
+  },
+  "contact": {
+    "title": "Une question ?",
+    "text": "Écris-nous ou appelle-nous, on te répond rapidement.",
+    "email": "",
+    "phone": "",
+    "instagram": "",
+    "tiktok": ""
+  },
+  "footer": "© 2026 ATLAS COFFEE • PARIS — L'abus du thc est dangereux ⚠️ pour la santé à consommer avec modération ",
+  "colors": {
+    "bg": "#10091d",
+    "violet": "#01c7fc",
+    "pink": "#f9d3e0",
+    "orange": "#0056d6"
+  },
+  "music": {
+    "enabled": false,
+    "src": "",
+    "title": "",
+    "volume": 0.4,
+    "autoplay": true
+  },
+  "loyalty": {
+    "enabled": true,
+    "min": 70,
+    "gift": 20
+  },
+  "playlist": {
+    "enabled": true,
+    "title": "🎧 L'ambiance Atlas",
+    "url": "https://www.deezer.com/fr/artist/1191615"
+  },
+  "admin": {
+    "hash": "1d9e2e92e6192d6d615aadebdb692f0286f917516b9645bdabdeb48458d681ad"
+  }
+}
