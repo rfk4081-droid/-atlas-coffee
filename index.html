@@ -8,67 +8,369 @@
 <style>
 :root{--bg:#10091d;--panel:#1b1030;--panel2:#0e0a19;--violet:#a64cff;--pink:#f044a7;--orange:#ff9b45;--text:#fff8ff;--muted:#c5b5d8;--line:#60319a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 5%,#48206a 0,transparent 35%),radial-gradient(ellipse at 90% 35%,#57203f 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+[hidden]{display:none!important}
 header{position:sticky;top:0;z-index:5;background:#10091de8;backdrop-filter:blur(16px);border-bottom:1px solid #63348b;padding:13px 5%}
-nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-weight:950;letter-spacing:2px;font-size:20px}.logo span{color:var(--orange)}.links{display:flex;gap:10px}.links a{color:#e8dafa;text-decoration:none;padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px}.links a.active,.links a:hover{background:linear-gradient(100deg,var(--violet),var(--pink));color:white}
-main{max-width:1180px;margin:auto;padding:26px 5% 70px}.hero{min-height:430px;border:1px solid #b34aff;border-radius:30px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:clamp(24px,5vw,56px);background:linear-gradient(90deg,#10091deF 0%,#170d27c9 48%,#170d2760 100%),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center/cover;box-shadow:0 15px 55px #a12aff30}
-.hero:after{content:"";position:absolute;inset:0;border-radius:30px;box-shadow:inset 0 0 70px #c34aff40;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{display:inline-block;background:linear-gradient(100deg,var(--violet),var(--pink));padding:9px 16px;border-radius:30px;font-weight:900;letter-spacing:1px;font-size:12px}.hero h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:18px 0 14px;letter-spacing:-3px}.hero h1 span{color:var(--orange)}.hero p{color:#eadff5;font-size:17px;line-height:1.6;max-width:510px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:30px;padding:15px 23px;font-weight:900;background:linear-gradient(100deg,var(--violet),var(--pink));color:white;cursor:pointer;box-shadow:0 8px 25px #e33ba844}.btn.secondary{background:#fff;color:#170d25;box-shadow:none;margin-left:8px}
+nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-weight:950;letter-spacing:2px;font-size:20px;cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.logo span{color:var(--orange)}.links{display:flex;gap:6px}.links a{color:#e8dafa;text-decoration:none;padding:10px 14px;border-radius:30px;font-weight:800;font-size:13px;white-space:nowrap}.links a:hover{background:linear-gradient(100deg,var(--violet),var(--pink));color:white}.count{display:inline-block;min-width:18px;padding:1px 6px;margin-left:4px;border-radius:10px;background:var(--orange);color:#1b1030;font-size:11px;text-align:center}
+main{max-width:1180px;margin:auto;padding:26px 5% 70px}.hero{min-height:430px;border:1px solid #b34aff;border-radius:30px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:clamp(24px,5vw,56px);background-position:center;background-size:cover;box-shadow:0 15px 55px #a12aff30}
+.hero:after{content:"";position:absolute;inset:0;border-radius:30px;box-shadow:inset 0 0 70px #c34aff40;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{display:inline-block;background:linear-gradient(100deg,var(--violet),var(--pink));padding:9px 16px;border-radius:30px;font-weight:900;letter-spacing:1px;font-size:12px}.hero h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:18px 0 14px;letter-spacing:-3px}.hero h1 span{color:var(--orange)}.hero p{color:#eadff5;font-size:17px;line-height:1.6;max-width:510px;white-space:pre-line}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:30px;padding:15px 23px;font:inherit;font-weight:900;background:linear-gradient(100deg,var(--violet),var(--pink));color:white;cursor:pointer;box-shadow:0 8px 25px #e33ba844}.btn.secondary{background:#fff;color:#170d25;box-shadow:none;margin-left:8px}.btn:disabled{opacity:.6;cursor:wait}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 36px}.info div{background:#170e29;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:center;color:var(--muted)}.info strong{display:block;color:white;font-size:17px;margin-top:4px}
 .section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:38px 0 18px}.section-title h2{font-size:clamp(27px,4vw,38px);margin:0}.section-title p{color:var(--muted);margin:0}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}input,select,textarea{font:inherit;color:white;background:#171027;border:1px solid #8143b7;border-radius:15px;padding:14px;outline:none}input:focus,textarea:focus{border-color:var(--pink)}#search{flex:1;min-width:210px}.filters button{background:#1b1230;border:1px solid var(--line);color:#e5d6f8;border-radius:25px;padding:11px 17px;font-weight:800;cursor:pointer}.filters button.selected{background:linear-gradient(100deg,var(--violet),var(--pink));border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#281343,#120c20 72%);border:1px solid #7139a5;border-radius:22px;padding:14px;box-shadow:0 12px 30px #0004}.card img{width:100%;height:180px;object-fit:cover;border-radius:14px}.tag{display:inline-block;color:#ffc17d;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:15px}.card h3{font-size:21px;margin:7px 0}.card p{color:var(--muted);line-height:1.5;min-height:48px;margin:0 0 13px}.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:950;font-size:20px;color:#ffb36e}.add{border:0;border-radius:22px;padding:11px 15px;background:#fff;color:#1b1030;font-weight:900;cursor:pointer}.add:hover{background:#ffc17d}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}.box{background:#1a102c;border:1px solid var(--line);border-radius:22px;padding:22px}.box h2{margin-top:0}.review{border-bottom:1px solid #49305f;padding:12px 0;color:var(--muted)}.review b{color:white}.form{display:grid;gap:10px}.form textarea{min-height:95px;resize:vertical}.cartline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--muted)}.cartline button{background:none;border:0;color:#ff8cbb;cursor:pointer}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}input,select,textarea{font:inherit;color:white;background:#171027;border:1px solid #8143b7;border-radius:15px;padding:14px;outline:none;width:100%}input:focus,textarea:focus,select:focus{border-color:var(--pink)}#search{flex:1;min-width:210px;width:auto}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{background:#1b1230;border:1px solid var(--line);color:#e5d6f8;border-radius:25px;padding:11px 17px;font-weight:800;cursor:pointer}.filters button.selected{background:linear-gradient(100deg,var(--violet),var(--pink));border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#281343,#120c20 72%);border:1px solid #7139a5;border-radius:22px;padding:14px;box-shadow:0 12px 30px #0004}.card img{width:100%;height:180px;object-fit:cover;border-radius:14px;background:#241338}.tag{display:inline-block;color:#ffc17d;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:15px}.card h3{font-size:21px;margin:7px 0}.card p{color:var(--muted);line-height:1.5;min-height:48px;margin:0 0 13px}.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:950;font-size:20px;color:#ffb36e}.add{border:0;border-radius:22px;padding:11px 15px;background:#fff;color:#1b1030;font-weight:900;cursor:pointer}.add:hover{background:#ffc17d}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;align-items:start}.box{background:#1a102c;border:1px solid var(--line);border-radius:22px;padding:22px}.box h2{margin-top:0}.review{border-bottom:1px solid #49305f;padding:12px 0;color:var(--muted)}.review b{color:white}.form{display:grid;gap:10px}.form textarea{min-height:95px;resize:vertical}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #3a2552;color:var(--muted)}.cartline b{color:white;font-weight:800}.qty{display:flex;align-items:center;gap:8px;flex-shrink:0}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#241338;color:white;font-size:17px;font-weight:900;cursor:pointer}
+.checkout{margin-top:18px;display:grid;gap:10px}.checkout label{font-size:13px;font-weight:800;color:#e8dafa;display:grid;gap:6px}.cash{display:flex;gap:10px;align-items:center;background:#1f3a24;border:1px solid #3e8a4c;color:#c9f5d1;border-radius:15px;padding:13px 14px;font-weight:800}.err{color:#ff8cbb;font-size:13px;min-height:1em;margin:0}.ok{background:#1f3a24;border:1px solid #3e8a4c;border-radius:15px;padding:14px;color:#c9f5d1}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-links .btn.secondary{margin:0}
 footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a997bd;font-size:13px}
+#musicBtn{position:fixed;left:16px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid #b34aff;background:#1b1030ee;color:white;font-size:22px;cursor:pointer;box-shadow:0 8px 25px #a12aff55}#musicBtn.playing{background:linear-gradient(100deg,var(--violet),var(--pink));animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #f044a733}}
+/* ---------- ADMIN ---------- */
+#admin{position:fixed;inset:0;z-index:50;background:#0b0714;overflow:auto;-webkit-overflow-scrolling:touch}
+.adm{max-width:860px;margin:auto;padding:16px 16px 120px}.adm-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;background:#0b0714}.adm-top h2{margin:0;font-size:20px}.adm-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px}.adm-tabs button{flex-shrink:0;background:#1b1230;border:1px solid var(--line);color:#e5d6f8;border-radius:25px;padding:9px 14px;font-weight:800;cursor:pointer}.adm-tabs button.selected{background:linear-gradient(100deg,var(--violet),var(--pink));border-color:transparent;color:white}
+.adm-f{display:grid;gap:6px;margin-bottom:14px}.adm-f>span{font-size:13px;font-weight:800;color:#e8dafa}.adm-f small,.adm small{color:var(--muted);line-height:1.45}.adm-f input[type=color]{height:48px;padding:4px}.adm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adm-row>*{flex:1}.adm-up{flex:0 0 auto!important;padding:12px 14px;font-size:13px}.adm-prev{max-width:180px;max-height:110px;border-radius:10px;object-fit:cover}
+.adm-card{background:#170e29;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.adm-card h4{margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.mini{background:#241338;border:1px solid var(--line);color:white;border-radius:12px;padding:8px 11px;cursor:pointer;font-weight:800}.mini.danger{border-color:#a3365e;color:#ff8cbb}
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#120b20;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.adm-bar .in{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.adm-bar .btn{padding:13px 20px}#admStatus{flex:1 1 100%;font-size:12px;color:var(--muted)}.adm-bar .btn{flex:1}
+.adm-check{display:flex;gap:10px;align-items:center;font-weight:800;margin-bottom:14px}.adm-check input{width:22px;height:22px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.split{grid-template-columns:1fr}}
-@media(max-width:540px){header{padding:10px 4%}.logo{font-size:16px}.links{gap:0}.links a{font-size:11px;padding:9px 10px}main{padding:18px 4% 50px}.hero{min-height:440px;padding:23px}.hero h1{letter-spacing:-2px}.info{gap:8px}.info div{padding:12px 5px;font-size:12px}.info strong{font-size:14px}.grid{grid-template-columns:1fr}.card img{height:205px}.btn.secondary{margin:9px 0 0}.section-title{align-items:start;flex-direction:column}}
+@media(max-width:600px){header{padding:10px 4%}nav{flex-wrap:wrap;gap:6px}.logo{font-size:16px}.links{width:100%;overflow-x:auto;gap:2px}.links a{font-size:11px;padding:8px 10px}main{padding:18px 4% 80px}.hero{min-height:440px;padding:23px}.hero h1{letter-spacing:-2px}.info{gap:8px}.info div{padding:12px 5px;font-size:12px}.info strong{font-size:14px}.grid{grid-template-columns:1fr}.card img{height:205px}.btn.secondary{margin:9px 0 0}.section-title{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><nav>
-  <div class="logo">✦ ATLAS <span>COFFEE</span></div>
-  <div class="links"><a class="active" href="#accueil">ACCUEIL</a><a href="#boutique">CARTE</a><a href="#avis">AVIS</a></div>
+  <div class="logo" id="logo">✦ <b data-k="brand.name1">ATLAS</b> <span data-k="brand.name2">COFFEE</span></div>
+  <div class="links"><a href="#accueil">ACCUEIL</a><a href="#boutique">CARTE</a><a href="#panier">PANIER<span class="count" id="navCount">0</span></a><a href="#avis">AVIS</a><a href="#contact">CONTACT</a></div>
 </nav></header>
 <main>
 <section class="hero" id="accueil"><div class="hero-content">
-  <span class="eyebrow">☕ PARIS • COFFEE CULTURE</span>
-  <h1>LE GOÛT DU<br><span>VOYAGE.</span></h1>
-  <p>Bienvenue chez Atlas Coffee. Un lieu chaleureux, des cafés soigneusement choisis et une ambiance urbaine aux couleurs de Paris.</p>
-  <a class="btn" href="#boutique">DÉCOUVRIR LA CARTE →</a>
-  <a class="btn secondary" href="#contact">NOUS CONTACTER</a>
+  <span class="eyebrow" data-k="hero.eyebrow"></span>
+  <h1><span data-k="hero.title1" style="color:inherit"></span><br><span data-k="hero.title2"></span></h1>
+  <p data-k="hero.text"></p>
+  <a class="btn" href="#boutique" data-k="hero.btn1"></a>
+  <a class="btn secondary" href="#contact" data-k="hero.btn2"></a>
 </div></section>
 <section class="info">
-  <div>🕒 Horaires<strong>À compléter</strong></div><div>📍 Adresse<strong>Paris, France</strong></div><div>💳 Paiement<strong>Sur place / à préciser</strong></div>
+  <div>🕒 Horaires<strong data-k="info.hours"></strong></div><div>📍 Adresse<strong data-k="info.address"></strong></div><div>💵 Paiement<strong data-k="info.payment"></strong></div>
 </section>
 <section id="boutique">
-  <div class="section-title"><div><span class="tag">LA SÉLECTION ATLAS</span><h2>La carte</h2></div><p>Des classiques, des découvertes, du plaisir.</p></div>
-  <div class="tools"><input id="search" placeholder="🔎 Rechercher un café ou une gourmandise…" oninput="renderProducts()"><div class="filters"><button class="selected" onclick="setFilter('Tous',this)">TOUS</button> <button onclick="setFilter('Cafés',this)">CAFÉS</button> <button onclick="setFilter('Gourmandises',this)">GOURMANDISES</button></div></div>
+  <div class="section-title"><div><span class="tag" data-k="shop.tag"></span><h2 data-k="shop.title"></h2></div><p data-k="shop.subtitle"></p></div>
+  <div class="tools"><input id="search" placeholder="🔎 Rechercher…" oninput="renderProducts()"><div class="filters" id="filters"></div></div>
   <div class="grid" id="products"></div>
 </section>
 <section class="split">
-  <div class="box" id="panier"><span class="tag">TA SÉLECTION</span><h2>🛍️ Mon panier</h2><div id="cart"><p style="color:var(--muted)">Ton panier est vide pour le moment.</p></div><div class="price-row"><strong>Total</strong><strong class="price" id="total">0,00 €</strong></div><p style="color:var(--muted);font-size:13px">Démo de panier : configure un moyen de commande avant la mise en ligne.</p></div>
+  <div class="box" id="panier">
+    <span class="tag">TA SÉLECTION</span><h2>🛍️ Mon panier</h2>
+    <div id="cart"></div>
+    <div class="price-row" style="margin-top:12px"><strong>Total</strong><strong class="price" id="total">0,00 €</strong></div>
+    <form class="checkout" id="checkout" onsubmit="sendOrder(event)" novalidate>
+      <label>Nom et prénom<input id="cName" autocomplete="name" placeholder="Ex : Sarah Martin" required></label>
+      <label>Numéro de téléphone<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex : 06 12 34 56 78" required></label>
+      <label>Adresse<textarea id="cAddress" autocomplete="street-address" rows="2" placeholder="N°, rue, code postal, ville, étage / code…" required></textarea></label>
+      <label>Remarque (facultatif)<input id="cNote" placeholder="Sans sucre, sonner 2 fois…"></label>
+      <div class="cash">💵 Paiement en espèces uniquement, à la remise de la commande</div>
+      <p class="err" id="cErr"></p>
+      <button class="btn">ENVOYER MA COMMANDE</button>
+      <small style="color:var(--muted)" data-k="order.note"></small>
+    </form>
+    <div class="ok" id="orderOk" hidden></div>
+  </div>
   <div class="box" id="avis"><span class="tag">VOTRE EXPÉRIENCE</span><h2>⭐ Avis clients</h2><div id="reviews"><div class="review"><b>Bienvenue !</b><br>Les premiers avis apparaîtront ici.</div></div><form class="form" onsubmit="addReview(event)"><input id="reviewName" placeholder="Ton prénom" required><select id="rating"><option value="5">★★★★★ — 5 étoiles</option><option value="4">★★★★☆ — 4 étoiles</option><option value="3">★★★☆☆ — 3 étoiles</option></select><textarea id="reviewText" placeholder="Ton avis…" required></textarea><button class="btn">PUBLIER MON AVIS</button></form></div>
 </section>
-<section class="box" id="contact" style="margin-top:18px"><span class="tag">RESTONS EN CONTACT</span><h2>Une question ?</h2><p style="color:var(--muted)">Ajoute ici tes coordonnées officielles, tes horaires et tes liens de réseaux sociaux.</p><a class="btn" href="mailto:contact@atlascoffee.fr">ÉCRIRE À ATLAS COFFEE</a></section>
+<section class="box" id="contact" style="margin-top:18px"><span class="tag">RESTONS EN CONTACT</span><h2 data-k="contact.title"></h2><p style="color:var(--muted);white-space:pre-line" data-k="contact.text"></p><div class="contact-links" id="contactLinks"></div></section>
 </main>
-<footer>© 2026 ATLAS COFFEE • PARIS — L'abus de caféine peut perturber le sommeil.</footer>
+<footer data-k="footer"></footer>
+
+<button id="musicBtn" hidden aria-label="Musique">♫</button>
+<audio id="bgm" loop preload="none"></audio>
+
+<div id="admin" hidden>
+  <div class="adm">
+    <div class="adm-top"><h2>⚙️ Espace admin</h2><button class="mini" onclick="closeAdmin()">✕ Fermer</button></div>
+    <div class="adm-tabs" id="admTabs"></div>
+    <div id="admBody"></div>
+  </div>
+  <div class="adm-bar"><div class="in"><span id="admStatus">Les modifications s'affichent en direct. Appuie sur « Publier » pour les mettre en ligne.</span><button class="mini" onclick="resetDraft()">Annuler</button><button class="btn" id="pubBtn" onclick="publish()">🚀 PUBLIER</button></div></div>
+</div>
+
 <script>
-const products=[
- {name:"Espresso Atlas",cat:"Cafés",price:2.2,desc:"Un espresso intense, court et généreux en arômes.",img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=80"},
- {name:"Cappuccino",cat:"Cafés",price:4.5,desc:"Un espresso équilibré, coiffé d'une mousse de lait.",img:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80"},
- {name:"Latte vanille",cat:"Cafés",price:5,desc:"Un café doux et onctueux avec une touche vanillée.",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"},
- {name:"Cookie maison",cat:"Gourmandises",price:3.5,desc:"Un cookie généreux, croustillant dehors et fondant dedans.",img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80"},
- {name:"Cheesecake",cat:"Gourmandises",price:5.5,desc:"Une part crémeuse pour accompagner ton café.",img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80"},
- {name:"Chocolat chaud",cat:"Cafés",price:4,desc:"Une pause réconfortante, riche et veloutée.",img:"https://images.unsplash.com/photo-1542990253-0b8beће?auto=format&fit=crop&w=900&q=80"}
-];
-let filter="Tous",cart=[];
-function money(n){return n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
-function setFilter(f,el){filter=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("selected"));el.classList.add("selected");renderProducts()}
-function renderProducts(){let q=document.getElementById("search").value.toLowerCase();document.getElementById("products").innerHTML=products.filter(p=>(filter==="Tous"||p.cat===filter)&&(p.name+" "+p.desc).toLowerCase().includes(q)).map((p,i)=>`<article class="card"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.cat.toUpperCase()}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart('${p.name}')">+ AJOUTER</button></div></article>`).join("")||"<p>Aucun résultat.</p>"}
-function addToCart(name){let p=products.find(x=>x.name===name);cart.push(p);renderCart()}
-function removeItem(i){cart.splice(i,1);renderCart()}
-function renderCart(){document.getElementById("cart").innerHTML=cart.length?cart.map((p,i)=>`<div class="cartline"><span>${p.name} — ${money(p.price)}</span><button onclick="removeItem(${i})">Retirer</button></div>`).join(""):"<p style='color:var(--muted)'>Ton panier est vide pour le moment.</p>";document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price,0))}
-function addReview(e){e.preventDefault();let n=document.getElementById("reviewName").value,t=document.getElementById("reviewText").value,r=Number(document.getElementById("rating").value);let el=document.createElement("div");el.className="review";el.innerHTML=`<b>${escapeHTML(n)} · ${"★".repeat(r)}${"☆".repeat(5-r)}</b><br>${escapeHTML(t)}`;document.getElementById("reviews").prepend(el);e.target.reset()}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-renderProducts();renderCart();
+/* =========================================================
+   CONTENU PAR DÉFAUT (remplacé par data.json une fois publié depuis l'admin)
+   ========================================================= */
+const DEFAULTS={
+ brand:{name1:"ATLAS",name2:"COFFEE",title:"ATLAS COFFEE — Paris"},
+ hero:{eyebrow:"☕ PARIS • COFFEE CULTURE",title1:"LE GOÛT DU",title2:"VOYAGE.",text:"Bienvenue chez Atlas Coffee. Un lieu chaleureux, des cafés soigneusement choisis et une ambiance urbaine aux couleurs de Paris.",image:"https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85",btn1:"DÉCOUVRIR LA CARTE →",btn2:"NOUS CONTACTER"},
+ info:{hours:"À compléter",address:"Paris, France",payment:"Espèces uniquement"},
+ shop:{tag:"LA SÉLECTION ATLAS",title:"La carte",subtitle:"Des classiques, des découvertes, du plaisir."},
+ products:[
+  {id:"p1",name:"Espresso Atlas",cat:"Cafés",price:2.2,desc:"Un espresso intense, court et généreux en arômes.",img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=80"},
+  {id:"p2",name:"Cappuccino",cat:"Cafés",price:4.5,desc:"Un espresso équilibré, coiffé d'une mousse de lait.",img:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80"},
+  {id:"p3",name:"Latte vanille",cat:"Cafés",price:5,desc:"Un café doux et onctueux avec une touche vanillée.",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"},
+  {id:"p4",name:"Cookie maison",cat:"Gourmandises",price:3.5,desc:"Un cookie généreux, croustillant dehors et fondant dedans.",img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80"},
+  {id:"p5",name:"Cheesecake",cat:"Gourmandises",price:5.5,desc:"Une part crémeuse pour accompagner ton café.",img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80"},
+  {id:"p6",name:"Chocolat chaud",cat:"Cafés",price:4,desc:"Une pause réconfortante, riche et veloutée.",img:"https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=900&q=80"}
+ ],
+ order:{mode:"whatsapp",whatsapp:"",sms:"",email:"",note:"Après l'envoi, nous te confirmons la commande par message."},
+ contact:{title:"Une question ?",text:"Écris-nous ou appelle-nous, on te répond rapidement.",email:"",phone:"",instagram:"",tiktok:""},
+ footer:"© 2026 ATLAS COFFEE • PARIS — L'abus de caféine peut perturber le sommeil.",
+ colors:{bg:"#10091d",violet:"#a64cff",pink:"#f044a7",orange:"#ff9b45"},
+ music:{enabled:false,src:"",title:"",volume:0.4,autoplay:true},
+ admin:{hash:""}
+};
+
+/* ---------- utilitaires ---------- */
+const $=s=>document.querySelector(s);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function merge(base,over){for(const k in over){if(isObj(over[k])&&isObj(base[k]))merge(base[k],over[k]);else base[k]=over[k]}return base}
+const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const ks=p.split(".");let a=o;ks.slice(0,-1).forEach(k=>{if(!isObj(a[k]))a[k]={};a=a[k]});a[ks[ks.length-1]]=v}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const money=n=>Number(n||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const pending={};           // fichiers envoyés depuis l'admin, pas encore publiés
+const srcOf=p=>(pending[p]&&pending[p].url)||p||"";
+
+let D=clone(DEFAULTS),filter="Tous",cart={};
+try{cart=JSON.parse(store.get("atlas_cart")||"{}")||{}}catch(e){cart={}}
+
+/* ---------- affichage du site ---------- */
+function renderAll(){
+  const c=D.colors,r=document.documentElement.style;
+  r.setProperty("--bg",c.bg);r.setProperty("--violet",c.violet);r.setProperty("--pink",c.pink);r.setProperty("--orange",c.orange);
+  document.title=D.brand.title||"ATLAS COFFEE";
+  document.querySelectorAll("[data-k]").forEach(el=>{el.textContent=getP(D,el.dataset.k)??""});
+  $("#accueil").style.backgroundImage=`linear-gradient(90deg,#10091def 0%,#170d27c9 48%,#170d2760 100%),url("${srcOf(D.hero.image).replace(/"/g,"%22")}")`;
+  const ct=D.contact,L=[];
+  if(ct.phone)L.push(`<a class="btn" href="tel:${esc(ct.phone.replace(/[^\d+]/g,""))}">📞 ${esc(ct.phone)}</a>`);
+  if(ct.email)L.push(`<a class="btn secondary" href="mailto:${esc(ct.email)}">✉️ ${esc(ct.email)}</a>`);
+  if(ct.instagram)L.push(`<a class="btn secondary" target="_blank" rel="noopener" href="${esc(socialUrl(ct.instagram,"https://instagram.com/"))}">Instagram</a>`);
+  if(ct.tiktok)L.push(`<a class="btn secondary" target="_blank" rel="noopener" href="${esc(socialUrl(ct.tiktok,"https://www.tiktok.com/@"))}">TikTok</a>`);
+  $("#contactLinks").innerHTML=L.join("");
+  const cats=["Tous",...new Set(D.products.map(p=>p.cat).filter(Boolean))];
+  if(!cats.includes(filter))filter="Tous";
+  $("#filters").innerHTML=cats.map(k=>`<button class="${k===filter?"selected":""}" data-cat="${esc(k)}">${esc(k.toUpperCase())}</button>`).join("");
+  renderProducts();renderCart();setupMusic();
+}
+function socialUrl(v,base){v=v.trim();return /^https?:\/\//.test(v)?v:base+v.replace(/^@/,"")}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.cat;renderAll()}});
+function renderProducts(){
+  const q=$("#search").value.toLowerCase();
+  const list=D.products.filter(p=>(filter==="Tous"||p.cat===filter)&&((p.name||"")+" "+(p.desc||"")).toLowerCase().includes(q));
+  $("#products").innerHTML=list.map(p=>`<article class="card"><img src="${esc(srcOf(p.img))}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${esc((p.cat||"").toUpperCase())}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" data-add="${esc(p.id)}">+ AJOUTER</button></div></article>`).join("")||"<p>Aucun résultat.</p>";
+}
+$("#products").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;saveCart();b.textContent="✓ AJOUTÉ";setTimeout(()=>b.textContent="+ AJOUTER",900)});
+
+/* ---------- panier ---------- */
+function cartItems(){return Object.entries(cart).map(([id,q])=>({p:D.products.find(x=>x.id===id),q})).filter(x=>x.p&&x.q>0)}
+function saveCart(){store.set("atlas_cart",JSON.stringify(cart));renderCart()}
+function renderCart(){
+  const items=cartItems();
+  $("#cart").innerHTML=items.length?items.map(({p,q})=>`<div class="cartline"><span><b>${esc(p.name)}</b><br>${money(p.price*q)}</span><div class="qty"><button type="button" data-q="${esc(p.id)}" data-d="-1" aria-label="Retirer un">−</button><b>${q}</b><button type="button" data-q="${esc(p.id)}" data-d="1" aria-label="Ajouter un">+</button></div></div>`).join(""):"<p style='color:var(--muted)'>Ton panier est vide pour le moment.</p>";
+  $("#total").textContent=money(items.reduce((s,x)=>s+x.p.price*x.q,0));
+  $("#navCount").textContent=items.reduce((s,x)=>s+x.q,0);
+  $("#checkout").hidden=!items.length;
+}
+$("#cart").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const id=b.dataset.q;cart[id]=(cart[id]||0)+Number(b.dataset.d);if(cart[id]<=0)delete cart[id];saveCart()});
+
+function intlPhone(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d.startsWith("0"))d="33"+d.slice(1);return d}
+function sendOrder(e){
+  e.preventDefault();
+  const name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),addr=$("#cAddress").value.trim(),note=$("#cNote").value.trim(),err=$("#cErr");
+  const items=cartItems();
+  if(!items.length)return err.textContent="Ton panier est vide.";
+  if(name.length<2)return err.textContent="Indique ton nom.";
+  if(phone.replace(/\D/g,"").length<10)return err.textContent="Indique un numéro de téléphone valide.";
+  if(addr.length<6)return err.textContent="Indique ton adresse complète.";
+  const o=D.order,mode=o.mode;
+  const dest=mode==="whatsapp"?intlPhone(o.whatsapp):mode==="sms"?o.sms.replace(/[^\d+]/g,""):(o.email||"").trim();
+  if(!dest)return err.textContent="Les commandes en ligne ne sont pas encore activées. Contacte-nous directement.";
+  err.textContent="";
+  const total=items.reduce((s,x)=>s+x.p.price*x.q,0);
+  const msg=[`🛍️ NOUVELLE COMMANDE — ${D.brand.name1} ${D.brand.name2}`,"",...items.map(x=>`• ${x.q} × ${x.p.name} — ${money(x.p.price*x.q)}`),"",`TOTAL : ${money(total)}`,"💵 Paiement : ESPÈCES UNIQUEMENT","",`👤 Nom : ${name}`,`📞 Téléphone : ${phone}`,`📍 Adresse : ${addr}`,note?`📝 Remarque : ${note}`:""].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+  const url=mode==="whatsapp"?`https://wa.me/${dest}?text=${encodeURIComponent(msg)}`:mode==="sms"?`sms:${dest}?&body=${encodeURIComponent(msg)}`:`mailto:${dest}?subject=${encodeURIComponent("Nouvelle commande")}&body=${encodeURIComponent(msg)}`;
+  window.location.href=url;
+  cart={};saveCart();e.target.reset();
+  const ok=$("#orderOk");ok.hidden=false;
+  ok.innerHTML=`✅ <b>Merci ${esc(name)} !</b><br>Ta commande (${money(total)}) est prête : <b>appuie sur « Envoyer »</b> dans ${mode==="whatsapp"?"WhatsApp":mode==="sms"?"tes messages":"ton e-mail"} pour nous la transmettre.<br>💵 Prévois ${money(total)} en espèces.`;
+}
+
+/* ---------- avis ---------- */
+function addReview(e){e.preventDefault();let n=$("#reviewName").value,t=$("#reviewText").value,r=Number($("#rating").value);let el=document.createElement("div");el.className="review";el.innerHTML=`<b>${esc(n)} · ${"★".repeat(r)}${"☆".repeat(5-r)}</b><br>${esc(t)}`;$("#reviews").prepend(el);e.target.reset()}
+
+/* ---------- musique de fond ---------- */
+const bgm=$("#bgm"),mBtn=$("#musicBtn");
+function setupMusic(){
+  const m=D.music;
+  if(!m.enabled||!m.src){mBtn.hidden=true;if(!bgm.paused)bgm.pause();return}
+  mBtn.hidden=false;mBtn.title=m.title||"Musique";
+  const s=srcOf(m.src);if(bgm.dataset.s!==s){const was=!bgm.paused;bgm.src=s;bgm.dataset.s=s;if(was)bgm.play().catch(()=>{})}
+  bgm.volume=Math.min(1,Math.max(0,Number(m.volume)||0));
+}
+mBtn.addEventListener("click",()=>{if(bgm.paused){store.del("atlas_muted");bgm.play().catch(()=>{})}else{store.set("atlas_muted","1");bgm.pause()}});
+bgm.addEventListener("play",()=>mBtn.classList.add("playing"));bgm.addEventListener("pause",()=>mBtn.classList.remove("playing"));
+function tryAutoplay(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest("#musicBtn,#admin"))return;
+  const m=D.music;if(m.enabled&&m.src&&m.autoplay&&store.get("atlas_muted")!=="1"&&bgm.paused)bgm.play().catch(()=>{});
+  document.removeEventListener("pointerdown",tryAutoplay);
+}
+document.addEventListener("pointerdown",tryAutoplay);
+
+/* =========================================================
+   ESPACE ADMIN
+   Accès : touche 5 fois le logo en haut à gauche (ou ajoute #admin à l'adresse)
+   ========================================================= */
+let taps=[];
+$("#logo").addEventListener("click",()=>{const t=Date.now();taps=taps.filter(x=>t-x<3000);taps.push(t);if(taps.length>=5){taps=[];openAdmin()}});
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("atlas:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function openAdmin(){
+  let okSession=false;try{okSession=sessionStorage.getItem("atlas_admin")===D.admin.hash&&!!D.admin.hash}catch(e){}
+  if(!okSession){
+    if(!D.admin.hash){
+      const p1=prompt("Crée ton mot de passe admin (6 caractères minimum) :");if(!p1)return;
+      if(p1.length<6)return alert("Mot de passe trop court.");
+      if(prompt("Retape le mot de passe :")!==p1)return alert("Les deux mots de passe ne correspondent pas.");
+      D.admin.hash=await sha(p1);alert("Mot de passe créé. Pense à appuyer sur « Publier » pour l'enregistrer.");
+    }else{
+      const p=prompt("Mot de passe admin :");if(p===null)return;
+      if(await sha(p)!==D.admin.hash)return alert("Mot de passe incorrect.");
+    }
+    try{sessionStorage.setItem("atlas_admin",D.admin.hash)}catch(e){}
+  }
+  const draft=store.get("atlas_draft");
+  if(draft&&draft!==JSON.stringify(D)&&confirm("Tu as des modifications non publiées. Les reprendre ?")){try{D=merge(clone(DEFAULTS),JSON.parse(draft));renderAll()}catch(e){}}
+  $("#admin").hidden=false;document.body.style.overflow="hidden";showTab(curTab);
+}
+function closeAdmin(){$("#admin").hidden=true;document.body.style.overflow="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname)}
+function changed(){store.set("atlas_draft",JSON.stringify(D));renderAll();status("✏️ Modifications non publiées.")}
+function status(t){$("#admStatus").textContent=t}
+function resetDraft(){if(!confirm("Annuler toutes les modifications non publiées ?"))return;store.del("atlas_draft");location.hash="";location.reload()}
+
+const FIELDS={
+ "Général":[["brand.name1","Nom de la boutique (partie 1)"],["brand.name2","Nom (partie 2, en couleur)"],["brand.title","Titre de l'onglet du navigateur"],["footer","Bas de page","textarea"]],
+ "Accueil":[["hero.eyebrow","Petit badge"],["hero.title1","Grand titre — ligne 1"],["hero.title2","Grand titre — ligne 2 (en couleur)"],["hero.text","Texte de bienvenue","textarea"],["hero.image","Image de fond","image"],["hero.btn1","Texte du bouton 1"],["hero.btn2","Texte du bouton 2"],["info.hours","Horaires"],["info.address","Adresse"],["info.payment","Paiement (affiché)"]],
+ "Produits":[["shop.tag","Petit titre de la carte"],["shop.title","Titre de la carte"],["shop.subtitle","Sous-titre"]],
+ "Commandes":[["order.mode","Recevoir les commandes par","select",{whatsapp:"WhatsApp",sms:"SMS",email:"E-mail"}],["order.whatsapp","Ton numéro WhatsApp","tel","Ex : 06 12 34 56 78. Le client envoie sa commande sur ce numéro."],["order.sms","Ton numéro pour les SMS","tel"],["order.email","Ton e-mail pour les commandes","email"],["order.note","Petit message sous le bouton de commande","textarea"]],
+ "Contact":[["contact.title","Titre"],["contact.text","Texte","textarea"],["contact.phone","Téléphone","tel"],["contact.email","E-mail","email"],["contact.instagram","Instagram (pseudo ou lien)"],["contact.tiktok","TikTok (pseudo ou lien)"]],
+ "Musique":[],
+ "Couleurs":[["colors.bg","Fond","color"],["colors.violet","Violet (boutons)","color"],["colors.pink","Rose (boutons)","color"],["colors.orange","Orange (accents, prix)","color"]],
+ "Réglages":[]
+};
+let curTab="Général";
+function showTab(t){
+  curTab=t;
+  $("#admTabs").innerHTML=Object.keys(FIELDS).map(k=>`<button class="${k===t?"selected":""}" data-tab="${k}">${k}</button>`).join("");
+  const body=$("#admBody");body.innerHTML="";
+  FIELDS[t].forEach(f=>body.appendChild(field(...f)));
+  if(t==="Produits")productsEditor(body);
+  if(t==="Musique")musicEditor(body);
+  if(t==="Réglages")settingsEditor(body);
+}
+$("#admTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)});
+
+function el(html){const d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+function field(path,label,type="text",extra,obj=D,onChange=changed){
+  const w=el(`<label class="adm-f"><span>${esc(label)}</span></label>`),v=getP(obj,path)??"";let inp;
+  if(type==="textarea"){inp=document.createElement("textarea");inp.rows=3}
+  else if(type==="select"){inp=document.createElement("select");Object.entries(extra).forEach(([k,l])=>inp.add(new Option(l,k)))}
+  else{inp=document.createElement("input");inp.type=type==="image"?"text":type;if(type==="number"){inp.step="0.01";inp.min="0";inp.inputMode="decimal"}}
+  inp.value=v;
+  inp.addEventListener(type==="select"||type==="color"?"change":"input",()=>{setP(obj,path,type==="number"?Number(inp.value.replace(",","."))||0:inp.value);if(type==="image")prev.src=srcOf(inp.value);onChange()});
+  if(type==="image"){
+    var prev=el(`<img class="adm-prev" alt="">`);prev.src=srcOf(v);
+    const row=el(`<div class="adm-row"></div>`);row.append(inp,uploadBtn("image/*",8,p=>{inp.value=p;inp.dispatchEvent(new Event("input"))}));
+    w.append(row,prev,el(`<small>Colle un lien d'image ou envoie une photo depuis ton téléphone.</small>`));
+  }else{w.append(inp);if(typeof extra==="string")w.append(el(`<small>${esc(extra)}</small>`))}
+  return w;
+}
+function uploadBtn(accept,maxMB,cb){
+  const b=el(`<label class="mini adm-up">📁 Envoyer<input type="file" accept="${accept}" hidden></label>`);
+  b.querySelector("input").addEventListener("change",e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(f.size>maxMB*1048576)return alert(`Fichier trop lourd (max ${maxMB} Mo).`);
+    const r=new FileReader();r.onload=()=>{
+      const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+      const base=f.name.replace(/\.[^.]+$/,"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"fichier";
+      const path=`assets/${Date.now()}-${base}.${ext}`;
+      pending[path]={b64:String(r.result).split(",")[1],url:URL.createObjectURL(f)};cb(path);
+    };r.readAsDataURL(f);
+  });
+  return b;
+}
+function productsEditor(body){
+  body.append(el(`<h3 style="margin:22px 0 10px">🛍️ Produits (${D.products.length})</h3>`));
+  D.products.forEach((p,i)=>{
+    const c=el(`<div class="adm-card"><h4><span>${esc(p.name||"Nouveau produit")}</span><span class="adm-row" style="flex:0 0 auto"><button class="mini" data-m="-1">↑</button><button class="mini" data-m="1">↓</button><button class="mini danger" data-del>Supprimer</button></span></h4></div>`);
+    const upd=()=>{c.querySelector("h4 span").textContent=p.name||"Nouveau produit";changed()};
+    c.append(field("name","Nom","text",null,p,upd),field("cat","Catégorie (ex : Cafés, Gourmandises)","text",null,p,changed),field("price","Prix (€)","number",null,p,changed),field("desc","Description","textarea",null,p,changed),field("img","Photo","image",null,p,changed));
+    c.querySelector("[data-del]").onclick=()=>{if(confirm(`Supprimer « ${p.name} » ?`)){D.products.splice(i,1);changed();showTab("Produits")}};
+    c.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const j=i+Number(b.dataset.m);if(j<0||j>=D.products.length)return;[D.products[i],D.products[j]]=[D.products[j],D.products[i]];changed();showTab("Produits")});
+    body.append(c);
+  });
+  const add=el(`<button class="btn" style="width:100%">+ AJOUTER UN PRODUIT</button>`);
+  add.onclick=()=>{D.products.push({id:"p"+Date.now(),name:"Nouveau produit",cat:"Cafés",price:0,desc:"",img:""});changed();showTab("Produits");setTimeout(()=>window.scrollTo(0,1e6),50);$("#admin").scrollTop=1e6};
+  body.append(add);
+}
+function musicEditor(body){
+  const m=D.music;
+  const chk=(k,l)=>{const x=el(`<label class="adm-check"><input type="checkbox"> ${esc(l)}</label>`);const i=x.querySelector("input");i.checked=!!m[k];i.onchange=()=>{m[k]=i.checked;changed()};return x};
+  body.append(chk("enabled","Activer la musique de fond"));
+  body.append(field("music.title","Nom du morceau (facultatif)"));
+  const f=el(`<label class="adm-f"><span>Fichier audio (MP3)</span></label>`),row=el(`<div class="adm-row"></div>`),inp=el(`<input placeholder="Lien vers un MP3 ou envoie un fichier">`);
+  inp.value=m.src||"";inp.oninput=()=>{m.src=inp.value.trim();changed()};
+  row.append(inp,uploadBtn("audio/*",25,p=>{inp.value=p;m.src=p;if(!m.enabled){m.enabled=true;showTab("Musique")}changed()}));
+  f.append(row,el(`<small>Envoie un MP3 depuis ton téléphone (25 Mo max) ou colle un lien direct vers un fichier .mp3. ⚠️ Utilise une musique libre de droits ou dont tu as les droits.</small>`));
+  body.append(f);
+  const vol=el(`<label class="adm-f"><span>Volume : <b>${Math.round(m.volume*100)} %</b></span><input type="range" min="0" max="1" step="0.05"></label>`),r=vol.querySelector("input");
+  r.value=m.volume;r.oninput=()=>{m.volume=Number(r.value);vol.querySelector("b").textContent=Math.round(m.volume*100)+" %";bgm.volume=m.volume;store.set("atlas_draft",JSON.stringify(D));status("✏️ Modifications non publiées.")};
+  body.append(vol);
+  body.append(chk("autoplay","Démarrer la musique dès que le visiteur touche l'écran"));
+  body.append(el(`<small style="display:block;margin-bottom:14px">Les navigateurs interdisent de lancer le son tout seul : la musique démarre au premier toucher du visiteur. Le bouton ♫ en bas à gauche permet de la couper.</small>`));
+  const t=el(`<button class="btn">▶︎ Écouter / ⏸ Pause</button>`);t.onclick=()=>{setupMusic();if(!m.src)return alert("Ajoute d'abord un fichier audio.");bgm.paused?bgm.play().catch(err=>alert("Lecture impossible : "+err.message)):bgm.pause()};
+  body.append(t);
+}
+function gh(){return{owner:store.get("atlas_gh_owner")||"rfk4081-droid",repo:store.get("atlas_gh_repo")||"-atlas-coffee",branch:store.get("atlas_gh_branch")||"main",token:store.get("atlas_gh_token")||""}}
+function settingsEditor(body){
+  const g=gh();
+  body.append(el(`<div class="adm-card"><h4>🔑 Publication sur GitHub</h4><small>Pour mettre tes changements en ligne, le site a besoin d'une clé GitHub (à faire une seule fois sur ce téléphone) :<br>1. Sur github.com : <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b><br>2. <b>Repository access</b> : « Only select repositories » → <b>${esc(g.repo)}</b><br>3. <b>Permissions → Contents</b> : « Read and write »<br>4. Génère la clé, copie-la et colle-la ci-dessous.<br>La clé reste uniquement sur ton téléphone. Ne la donne à personne.</small></div>`));
+  const card=body.lastChild,tok=el(`<label class="adm-f" style="margin-top:12px"><span>Clé GitHub</span><input type="password" autocomplete="off" placeholder="github_pat_…"></label>`),ti=tok.querySelector("input");
+  ti.value=g.token;ti.onchange=()=>{store.set("atlas_gh_token",ti.value.trim());status(ti.value?"Clé enregistrée sur ce téléphone.":"Clé supprimée.")};card.append(tok);
+  [["atlas_gh_owner","Compte GitHub",g.owner],["atlas_gh_repo","Dépôt",g.repo],["atlas_gh_branch","Branche",g.branch]].forEach(([k,l,v])=>{const x=el(`<label class="adm-f"><span>${l}</span><input></label>`),i=x.querySelector("input");i.value=v;i.onchange=()=>store.set(k,i.value.trim());card.append(x)});
+  const pw=el(`<div class="adm-card"><h4>🔒 Mot de passe admin</h4><small>Accès à l'admin : touche 5 fois le logo en haut à gauche.</small><br><br></div>`),pb=el(`<button class="mini">Changer le mot de passe</button>`);
+  pb.onclick=async()=>{const p=prompt("Nouveau mot de passe (6 caractères min) :");if(!p)return;if(p.length<6)return alert("Trop court.");if(prompt("Retape-le :")!==p)return alert("Différents.");D.admin.hash=await sha(p);try{sessionStorage.setItem("atlas_admin",D.admin.hash)}catch(e){}changed();alert("Changé. Appuie sur « Publier » pour l'enregistrer.")};
+  pw.append(pb);body.append(pw);
+  const bk=el(`<div class="adm-card"><h4>💾 Sauvegarde</h4><small>Télécharge une copie de tout le contenu du site, ou recharge une copie.</small><br><br></div>`),ex=el(`<button class="mini">Télécharger la sauvegarde</button>`),im=el(`<label class="mini" style="margin-left:8px">Restaurer<input type="file" accept=".json,application/json" hidden></label>`);
+  ex.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:"application/json"}));a.download="atlas-coffee-sauvegarde.json";a.click()};
+  im.querySelector("input").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{D=merge(clone(DEFAULTS),JSON.parse(t));changed();showTab("Réglages");alert("Sauvegarde chargée. Appuie sur « Publier » pour la mettre en ligne.")}catch(err){alert("Fichier invalide.")}})};
+  bk.append(ex,im);body.append(bk);
+}
+function b64utf8(s){const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(o)}
+async function ghPut(path,content,message){
+  const g=gh(),url=`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+  const h={Authorization:"Bearer "+g.token,Accept:"application/vnd.github+json"};
+  let sha;const r0=await fetch(url+"?ref="+encodeURIComponent(g.branch),{headers:h,cache:"no-store"});
+  if(r0.ok)sha=(await r0.json()).sha;else if(r0.status!==404)throw new Error(r0.status===401?"clé GitHub invalide ou expirée":r0.status===403?"la clé n'a pas le droit d'écrire (Contents : Read and write)":"erreur GitHub "+r0.status);
+  const r=await fetch(url,{method:"PUT",headers:h,body:JSON.stringify({message,content,branch:g.branch,...(sha?{sha}:{})})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error((r.status===401?"clé GitHub invalide":r.status===403||r.status===404?"accès refusé au dépôt — vérifie la clé et ses permissions":"erreur GitHub "+r.status)+(j.message?" ("+j.message+")":""))}
+}
+async function publish(){
+  if(!gh().token){showTab("Réglages");return alert("Ajoute d'abord ta clé GitHub (onglet Réglages).")}
+  const btn=$("#pubBtn");btn.disabled=true;
+  try{
+    const files=Object.keys(pending).filter(p=>pending[p].b64&&JSON.stringify(D).includes(p));
+    for(const [i,p] of files.entries()){status(`Envoi des fichiers ${i+1}/${files.length}…`);await ghPut(p,pending[p].b64,"Admin : ajout "+p.split("/").pop());pending[p].b64=null}
+    files.forEach(p=>delete pending[p].b64);
+    status("Enregistrement du contenu…");
+    await ghPut("data.json",b64utf8(JSON.stringify(D,null,2)),"Admin : mise à jour du site");
+    store.del("atlas_draft");
+    status("✅ Publié ! Visible pour tout le monde d'ici 1 à 2 minutes.");
+  }catch(err){status("❌ "+err.message);alert("La publication a échoué : "+err.message)}
+  finally{btn.disabled=false}
+}
+window.addEventListener("beforeunload",e=>{if(!$("#admin").hidden&&store.get("atlas_draft")){e.preventDefault();e.returnValue=""}});
+
+/* ---------- démarrage ---------- */
+fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+  if(j)D=merge(clone(DEFAULTS),j);
+  renderAll();
+  if(location.hash==="#admin")openAdmin();
+});
 </script>
 </body></html>
-
