@@ -94,8 +94,8 @@
   "colors": {
     "bg": "#0042a9",
     "violet": "#01c7fc",
-    "pink": "#f9d3e0",
-    "orange": "#0056d6"
+    "pink": "#f5ec00",
+    "orange": "#be38f3"
   },
   "music": {
     "enabled": false,
