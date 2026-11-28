@@ -21,6 +21,8 @@ main{max-width:1180px;margin:auto;padding:26px 5% 70px}.hero{min-height:430px;bo
 .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;align-items:start}.box{background:#1a102c;border:1px solid var(--line);border-radius:22px;padding:22px}.box h2{margin-top:0}.review{border-bottom:1px solid #49305f;padding:12px 0;color:var(--muted)}.review b{color:white}.form{display:grid;gap:10px}.form textarea{min-height:95px;resize:vertical}
 .cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #3a2552;color:var(--muted)}.cartline b{color:white;font-weight:800}.qty{display:flex;align-items:center;gap:8px;flex-shrink:0}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#241338;color:white;font-size:17px;font-weight:900;cursor:pointer}
 .checkout{margin-top:18px;display:grid;gap:10px}.checkout label{font-size:13px;font-weight:800;color:#e8dafa;display:grid;gap:6px}.cash{display:flex;gap:10px;align-items:center;background:#1f3a24;border:1px solid #3e8a4c;color:#c9f5d1;border-radius:15px;padding:13px 14px;font-weight:800}.err{color:#ff8cbb;font-size:13px;min-height:1em;margin:0}.ok{background:#1f3a24;border:1px solid #3e8a4c;border-radius:15px;padding:14px;color:#c9f5d1}
+.promo{display:block;text-decoration:none;color:white;text-align:center;font-weight:900;padding:16px 18px;border-radius:20px;margin:-14px 0 10px;background:linear-gradient(100deg,var(--orange),var(--pink));box-shadow:0 10px 30px #f044a744;line-height:1.4}.promo small{display:block;font-weight:700;opacity:.9}
+.loy{margin-top:14px;padding:14px;border-radius:16px;background:#2a1640;border:1px dashed var(--orange);color:#ffe2c4}.loy.on{background:#2b2010;border-style:solid}.bar{height:10px;border-radius:10px;background:#ffffff1a;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--pink));border-radius:10px}.gifts{display:flex;flex-wrap:wrap;gap:8px}.gifts button{border:1px solid var(--orange);background:#3a2610;color:white;border-radius:20px;padding:9px 12px;font-weight:800;cursor:pointer}.gifts small{color:#ffc17d}
 .contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-links .btn.secondary{margin:0}
 footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a997bd;font-size:13px}
 #musicBtn{position:fixed;left:16px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid #b34aff;background:#1b1030ee;color:white;font-size:22px;cursor:pointer;box-shadow:0 8px 25px #a12aff55}#musicBtn.playing{background:linear-gradient(100deg,var(--violet),var(--pink));animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #f044a733}}
@@ -51,6 +53,7 @@ footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a99
 <section class="info">
   <div>🕒 Horaires<strong data-k="info.hours"></strong></div><div>📍 Adresse<strong data-k="info.address"></strong></div><div>💵 Paiement<strong data-k="info.payment"></strong></div>
 </section>
+<a class="promo" id="promo" href="#panier" hidden></a>
 <section id="boutique">
   <div class="section-title"><div><span class="tag" data-k="shop.tag"></span><h2 data-k="shop.title"></h2></div><p data-k="shop.subtitle"></p></div>
   <div class="tools"><input id="search" placeholder="🔎 Rechercher…" oninput="renderProducts()"><div class="filters" id="filters"></div></div>
@@ -60,6 +63,7 @@ footer{text-align:center;padding:30px 5%;border-top:1px solid #42245f;color:#a99
   <div class="box" id="panier">
     <span class="tag">TA SÉLECTION</span><h2>🛍️ Mon panier</h2>
     <div id="cart"></div>
+    <div id="loyalty"></div>
     <div class="price-row" style="margin-top:12px"><strong>Total</strong><strong class="price" id="total">0,00 €</strong></div>
     <form class="checkout" id="checkout" onsubmit="sendOrder(event)" novalidate>
       <label>Nom et prénom<input id="cName" autocomplete="name" placeholder="Ex : Sarah Martin" required></label>
@@ -113,6 +117,7 @@ const DEFAULTS={
  footer:"© 2026 ATLAS COFFEE • PARIS — L'abus de caféine peut perturber le sommeil.",
  colors:{bg:"#10091d",violet:"#a64cff",pink:"#f044a7",orange:"#ff9b45"},
  music:{enabled:false,src:"",title:"",volume:0.4,autoplay:true},
+ loyalty:{enabled:true,min:70,gift:20},
  admin:{hash:""}
 };
 
@@ -148,7 +153,9 @@ function renderAll(){
   const cats=["Tous",...new Set(D.products.map(p=>p.cat).filter(Boolean))];
   if(!cats.includes(filter))filter="Tous";
   $("#filters").innerHTML=cats.map(k=>`<button class="${k===filter?"selected":""}" data-cat="${esc(k)}">${esc(k.toUpperCase())}</button>`).join("");
-  renderProducts();renderCart();setupMusic();
+  const pr=$("#promo");pr.hidden=!loyaltyOn();
+  if(loyaltyOn())pr.innerHTML=`🎁 FIDÉLITÉ : dès ${money(D.loyalty.min)} de commande, ${money(D.loyalty.gift)} de produits OFFERTS !<small>Choisis tes cadeaux directement dans ton panier.</small>`;
+  renderProducts();saveCart();setupMusic();
 }
 function socialUrl(v,base){v=v.trim();return /^https?:\/\//.test(v)?v:base+v.replace(/^@/,"")}
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.cat;renderAll()}});
@@ -161,15 +168,41 @@ $("#products").addEventListener("click",e=>{const b=e.target.closest("[data-add]
 
 /* ---------- panier ---------- */
 function cartItems(){return Object.entries(cart).map(([id,q])=>({p:D.products.find(x=>x.id===id),q})).filter(x=>x.p&&x.q>0)}
-function saveCart(){store.set("atlas_cart",JSON.stringify(cart));renderCart()}
+/* fidélité : dès X € de commande, Y € de produits offerts au choix */
+let gifts={};try{gifts=JSON.parse(store.get("atlas_gifts")||"{}")||{}}catch(e){gifts={}}
+function giftItems(){return Object.entries(gifts).map(([id,q])=>({p:D.products.find(x=>x.id===id),q})).filter(x=>x.p&&x.q>0)}
+const sumOf=a=>a.reduce((s,x)=>s+x.p.price*x.q,0);
+function loyaltyOn(){const L=D.loyalty;return !!(L&&L.enabled&&L.min>0&&L.gift>0)}
+function eligible(){return loyaltyOn()&&sumOf(cartItems())>=D.loyalty.min}
+function saveCart(){
+  if(!eligible())gifts={};
+  else{while(sumOf(giftItems())>D.loyalty.gift+0.001){const g=giftItems().pop();if(--gifts[g.p.id]<=0)delete gifts[g.p.id]}}
+  store.set("atlas_cart",JSON.stringify(cart));store.set("atlas_gifts",JSON.stringify(gifts));renderCart();
+}
 function renderCart(){
-  const items=cartItems();
+  const items=cartItems(),g=giftItems(),paid=sumOf(items);
   $("#cart").innerHTML=items.length?items.map(({p,q})=>`<div class="cartline"><span><b>${esc(p.name)}</b><br>${money(p.price*q)}</span><div class="qty"><button type="button" data-q="${esc(p.id)}" data-d="-1" aria-label="Retirer un">−</button><b>${q}</b><button type="button" data-q="${esc(p.id)}" data-d="1" aria-label="Ajouter un">+</button></div></div>`).join(""):"<p style='color:var(--muted)'>Ton panier est vide pour le moment.</p>";
-  $("#total").textContent=money(items.reduce((s,x)=>s+x.p.price*x.q,0));
-  $("#navCount").textContent=items.reduce((s,x)=>s+x.q,0);
+  $("#total").textContent=money(paid);
+  $("#navCount").textContent=items.reduce((s,x)=>s+x.q,0)+g.reduce((s,x)=>s+x.q,0);
   $("#checkout").hidden=!items.length;
+  const L=D.loyalty,box=$("#loyalty");
+  if(!loyaltyOn()||!items.length){box.innerHTML="";return}
+  if(!eligible()){
+    box.innerHTML=`<div class="loy"><b>🎁 Plus que ${money(L.min-paid)} pour gagner ${money(L.gift)} de produits offerts !</b><div class="bar"><i style="width:${Math.min(100,paid/L.min*100).toFixed(0)}%"></i></div></div>`;return;
+  }
+  const left=L.gift-sumOf(g);
+  const choices=D.products.filter(p=>p.price>0&&p.price<=left+0.001);
+  box.innerHTML=`<div class="loy on"><b>🎉 Bravo ! Tu as droit à ${money(L.gift)} de produits offerts.</b>
+    ${g.map(({p,q})=>`<div class="cartline"><span><b>🎁 ${esc(p.name)}</b><br>OFFERT (${money(p.price*q)})</span><div class="qty"><button type="button" data-g="${esc(p.id)}" data-d="-1" aria-label="Retirer">−</button><b>${q}</b></div></div>`).join("")}
+    <p style="margin:10px 0 6px">${left>0.001?`Choisis tes cadeaux — <b>reste ${money(left)}</b> :`:"✅ Tes cadeaux sont choisis !"}</p>
+    ${left>0.001?`<div class="gifts">${choices.map(p=>`<button type="button" data-g="${esc(p.id)}" data-d="1">+ ${esc(p.name)} <small>${money(p.price)}</small></button>`).join("")||"<small>Aucun produit ne rentre dans le montant restant.</small>"}</div>`:""}</div>`;
 }
 $("#cart").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const id=b.dataset.q;cart[id]=(cart[id]||0)+Number(b.dataset.d);if(cart[id]<=0)delete cart[id];saveCart()});
+$("#loyalty").addEventListener("click",e=>{
+  const b=e.target.closest("[data-g]");if(!b||!eligible())return;const id=b.dataset.g,d=Number(b.dataset.d),p=D.products.find(x=>x.id===id);
+  if(d>0&&sumOf(giftItems())+p.price>D.loyalty.gift+0.001)return;
+  gifts[id]=(gifts[id]||0)+d;if(gifts[id]<=0)delete gifts[id];saveCart();
+});
 
 function intlPhone(n){let d=String(n||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===10&&d.startsWith("0"))d="33"+d.slice(1);return d}
 function sendOrder(e){
@@ -180,16 +213,16 @@ function sendOrder(e){
   if(name.length<2)return err.textContent="Indique ton nom.";
   if(phone.replace(/\D/g,"").length<10)return err.textContent="Indique un numéro de téléphone valide.";
   if(addr.length<6)return err.textContent="Indique ton adresse complète.";
-  const o=D.order,mode=o.mode;
-  if(mode==="telegram")return sendTelegram(e,{name,phone,addr,note,items});
+  const o=D.order,mode=o.mode,order={name,phone,addr,note,items,gifts:eligible()?giftItems():[],elig:eligible()};
+  if(mode==="telegram")return sendTelegram(e,order);
   const dest=mode==="whatsapp"?intlPhone(o.whatsapp):mode==="sms"?o.sms.replace(/[^\d+]/g,""):(o.email||"").trim();
   if(!dest)return err.textContent="Les commandes en ligne ne sont pas encore activées. Contacte-nous directement.";
   err.textContent="";
   const total=items.reduce((s,x)=>s+x.p.price*x.q,0);
-  const msg=[`🛍️ NOUVELLE COMMANDE — ${D.brand.name1} ${D.brand.name2}`,"",...items.map(x=>`• ${x.q} × ${x.p.name} — ${money(x.p.price*x.q)}`),"",`TOTAL : ${money(total)}`,"💵 Paiement : ESPÈCES UNIQUEMENT","",`👤 Nom : ${name}`,`📞 Téléphone : ${phone}`,`📍 Adresse : ${addr}`,note?`📝 Remarque : ${note}`:""].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+  const msg=orderText(order);
   const url=mode==="whatsapp"?`https://wa.me/${dest}?text=${encodeURIComponent(msg)}`:mode==="sms"?`sms:${dest}?&body=${encodeURIComponent(msg)}`:`mailto:${dest}?subject=${encodeURIComponent("Nouvelle commande")}&body=${encodeURIComponent(msg)}`;
   window.location.href=url;
-  cart={};saveCart();e.target.reset();
+  cart={};gifts={};saveCart();e.target.reset();
   const ok=$("#orderOk");ok.hidden=false;
   ok.innerHTML=`✅ <b>Merci ${esc(name)} !</b><br>Ta commande (${money(total)}) est prête : <b>appuie sur « Envoyer »</b> dans ${mode==="whatsapp"?"WhatsApp":mode==="sms"?"tes messages":"ton e-mail"} pour nous la transmettre.<br>💵 Prévois ${money(total)} en espèces.`;
 }
@@ -199,9 +232,10 @@ const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.Web
 const tgUser=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user||null;
 if(TG){try{TG.ready();TG.expand()}catch(e){}}
 if(tgUser){const n=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ");if(n&&!$("#cName").value)$("#cName").value=n}
-function orderText({name,phone,addr,note,items}){
+function orderText({name,phone,addr,note,items,gifts:g=[],elig}){
   const total=items.reduce((s,x)=>s+x.p.price*x.q,0),d=new Date();
-  return [`🛍️ NOUVELLE COMMANDE — ${D.brand.name1} ${D.brand.name2}`,`🕒 ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`,"",...items.map(x=>`• ${x.q} × ${x.p.name} — ${money(x.p.price*x.q)}`),"",`💰 TOTAL : ${money(total)}`,"💵 Paiement : ESPÈCES UNIQUEMENT","",`👤 Nom : ${name}`,`📞 Téléphone : ${phone}`,`📍 Adresse : ${addr}`,note?`📝 Remarque : ${note}`:null,tgUser&&tgUser.username?`💬 Telegram : @${tgUser.username}`:null,"",`🗺️ Itinéraire : https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`].filter(l=>l!==null).join("\n");
+  const giftLines=g.length?["",`🎁 OFFERT — fidélité (valeur ${money(sumOf(g))}) :`,...g.map(x=>`• ${x.q} × ${x.p.name}`)]:elig?["","🎁 Fidélité : client éligible, aucun cadeau choisi"]:[];
+  return [`🛍️ NOUVELLE COMMANDE — ${D.brand.name1} ${D.brand.name2}`,`🕒 ${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`,"",...items.map(x=>`• ${x.q} × ${x.p.name} — ${money(x.p.price*x.q)}`),...giftLines,"",`💰 TOTAL À PAYER : ${money(total)}`,"💵 Paiement : ESPÈCES UNIQUEMENT","",`👤 Nom : ${name}`,`📞 Téléphone : ${phone}`,`📍 Adresse : ${addr}`,note?`📝 Remarque : ${note}`:null,tgUser&&tgUser.username?`💬 Telegram : @${tgUser.username}`:null,"",`🗺️ Itinéraire : https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`].filter(l=>l!==null).join("\n");
 }
 async function tgSend(token,chat,text){
   const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:"POST",body:new URLSearchParams({chat_id:chat,text,disable_web_page_preview:"true"})});
@@ -214,7 +248,7 @@ async function sendTelegram(e,o){
   const total=o.items.reduce((s,x)=>s+x.p.price*x.q,0);
   try{
     await tgSend(cfg.tgToken.trim(),String(cfg.tgChat).trim(),orderText(o));
-    cart={};saveCart();e.target.reset();
+    cart={};gifts={};saveCart();e.target.reset();
     const ok=$("#orderOk");ok.hidden=false;
     ok.innerHTML=`✅ <b>Commande envoyée, merci ${esc(o.name)} !</b><br>Nous te recontactons au ${esc(o.phone)} pour confirmer.<br>💵 Prévois <b>${money(total)}</b> en espèces.`;
     ok.scrollIntoView({behavior:"smooth",block:"center"});
@@ -280,6 +314,7 @@ const FIELDS={
  "Produits":[["shop.tag","Petit titre de la carte"],["shop.title","Titre de la carte"],["shop.subtitle","Sous-titre"]],
  "Commandes":[["order.mode","Recevoir les commandes par","select",{telegram:"Telegram (automatique)",whatsapp:"WhatsApp",sms:"SMS",email:"E-mail"}],["order.note","Petit message sous le bouton de commande","textarea"]],
  "Contact":[["contact.title","Titre"],["contact.text","Texte","textarea"],["contact.phone","Téléphone","tel"],["contact.email","E-mail","email"],["contact.instagram","Instagram (pseudo ou lien)"],["contact.tiktok","TikTok (pseudo ou lien)"]],
+ "Fidélité":[["loyalty.min","Montant minimum de la commande (€)","number"],["loyalty.gift","Valeur des produits offerts (€)","number"]],
  "Musique":[],
  "Couleurs":[["colors.bg","Fond","color"],["colors.violet","Violet (boutons)","color"],["colors.pink","Rose (boutons)","color"],["colors.orange","Orange (accents, prix)","color"]],
  "Réglages":[]
@@ -292,6 +327,7 @@ function showTab(t){
   FIELDS[t].forEach(f=>body.appendChild(field(...f)));
   if(t==="Produits")productsEditor(body);
   if(t==="Commandes")ordersEditor(body);
+  if(t==="Fidélité"){const x=el(`<label class="adm-check"><input type="checkbox"> Activer l'offre fidélité</label>`),i=x.querySelector("input");i.checked=!!D.loyalty.enabled;i.onchange=()=>{D.loyalty.enabled=i.checked;changed()};body.prepend(x);body.append(el(`<small>Quand le panier atteint le montant minimum, le client choisit lui-même ses produits offerts (jusqu'à la valeur indiquée). Les cadeaux apparaissent dans la commande que tu reçois.</small>`))}
   if(t==="Musique")musicEditor(body);
   if(t==="Réglages")settingsEditor(body);
 }
