@@ -5,7 +5,7 @@
     "title": "ATLAS COFFEE — Paris"
   },
   "hero": {
-    "eyebrow": "",
+    "eyebrow": "Boutique ",
     "title1": "",
     "title2": "",
     "text": "",
@@ -30,7 +30,7 @@
       "cat": "Résine ",
       "price": 80,
       "desc": "Produit d’exception qualité supérieure ",
-      "img": "assets/1795846765331-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
+      "img": "assets/-d94b2392-f444-412d-950b-9000d279f87d.jpeg"
     },
     {
       "id": "p2",
@@ -38,7 +38,7 @@
       "cat": "Résine",
       "price": 50,
       "desc": "Un choix classique de qualités ",
-      "img": "assets/1795846858828-381da540-404a-4522-b978-80b2a1e5aedc.jpeg"
+      "img": "assets/1795846858381da540-404a-4522-b978-80b2a1e5aedc.jpeg"
     }
   ],
   "order": {
@@ -58,7 +58,7 @@
     "instagram": "",
     "tiktok": ""
   },
-  "footer": "© 2026 ATLAS COFFEE • PARIS — L'abus du thc est dangereux ⚠️ pour la santé à consommer avec modération ",
+  "footer": "© 2026 ATLAS COFFEE • PARIS — L'abus du est dangereux ⚠️ pour la santé à consommer avec modération ",
   "colors": {
     "bg": "#0042a9",
     "violet": "#01c7fc",
